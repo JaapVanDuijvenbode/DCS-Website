@@ -10,12 +10,13 @@
 }
 -->
     <!-- ============ HERO ============ -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" data-scene="home" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
         <!-- Replace assets/video/hero-loop.mp4 and hero-poster.jpg to change the background. Keep it muted, short (8 to 15 s) and under ~5 MB. -->
         <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/assets/video/hero-poster.jpg">
           <source src="/assets/video/hero-loop.mp4" type="video/mp4">
         </video>
+        <canvas class="hero-scene" data-hero-scene="home"></canvas>
         <div class="hero-scrim"></div>
         <div class="hero-grain"></div>
       </div>
@@ -43,7 +44,7 @@
         <a class="hero-chip" href="/gtm-growth/"><span class="eyebrow">01</span> Go-to-Market and Growth</a>
         <a class="hero-chip" href="/project-management/"><span class="eyebrow">02</span> Project Management</a>
         <a class="hero-chip" href="/software-development/"><span class="eyebrow">03</span> Software Development</a>
-        <button class="hero-pause" type="button" aria-label="Pause background video" aria-pressed="false" data-hero-pause>
+        <button class="hero-pause" type="button" aria-label="Pause background animation" aria-pressed="false" data-hero-pause>
           <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
           <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
         </button>

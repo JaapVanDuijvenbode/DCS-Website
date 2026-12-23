@@ -60,6 +60,8 @@ Opening `index.html` directly from disk also works, but a local server is closer
 
 **Set the YouTube video.** In `src/blocks/modal.html`, find `data-youtube-id="YOUR_YOUTUBE_ID"` on the `<dialog id="video-modal">` element and replace the placeholder with the video ID (the part after `v=` in a YouTube URL). Until then the Watch video button opens a "coming soon" panel. Videos load from `youtube-nocookie.com` only after the visitor presses play.
 
+**Change a 3D hero scene.** Scenes live in `assets/js/hero3d.js`, one function per page (`scenes.home`, `scenes.gtm`, `scenes.microsoft`, `scenes.pm`, `scenes.software`, `scenes.usecase`). A page picks its scene from `nav` in its META, or from an explicit `"scene"` key. Labels in a scene are plain strings near the top of each function. Bump `ASSET_VERSION` in `scripts/build.py` after changing JS or CSS.
+
 **Replace the hero background video.** Overwrite `assets/video/hero-loop.mp4` and `assets/video/hero-poster.jpg`. Keep the clip muted, 8 to 15 seconds, seamlessly looping, H.264 MP4 and under about 5 MB. Dark footage works best; the overlay keeps white text readable. Example encode:
 
 ```bash

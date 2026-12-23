@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23: 3D hero scenes
+
+- Every page hero now has an animated 3D scene drawn on a canvas by `assets/js/hero3d.js` (no libraries): home (three practice lanes through the four phase gates), GTM engine, Microsoft co-sell ladder, project board with gates, AI-integrated lifecycle around an AI core, and use case (workloads placed on Sovereignty Spectrum tiers, read by AI through MCP).
+- Colored background glows per page in the brand palette (blue, teal, orange, amber).
+- Pause button on every hero stops the video and the scene; reduced-motion visitors get a still frame; drawing stops when the hero is off screen.
+- On phones the scene sits on its own stage below the text, without labels.
+
 ## 2026-12-23: Multi-page site
 
 - Home page plus pages for GTM & Growth, Microsoft co-sell, Project management, Software development and the use case, with clean folder URLs.

@@ -22,7 +22,7 @@
 
   <link rel="preload" href="/assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/JetBrainsMonoVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
 
   <!-- Set the theme before first paint: saved choice, else the visitor's system setting -->
   <script>
@@ -77,9 +77,9 @@
   <main id="main">
 
     <!-- ============ PAGE HERO ============ -->
-    <section class="hero hero-sub" aria-labelledby="page-title">
+    <section class="hero hero-sub" data-scene="microsoft" aria-labelledby="page-title">
       <div class="hero-media" aria-hidden="true">
-        <img class="hero-image" src="/assets/video/hero-poster.jpg" alt="" width="1280" height="720" decoding="async">
+        <canvas class="hero-scene" data-hero-scene="microsoft"></canvas>
         <div class="hero-scrim"></div>
         <div class="hero-grain"></div>
       </div>
@@ -93,6 +93,12 @@
             <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
+      </div>
+      <div class="hero-footer container" data-hero-step="6">
+        <button class="hero-pause" type="button" aria-label="Pause background animation" aria-pressed="false" data-hero-pause>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
+        </button>
       </div>
     </section>
 
@@ -224,6 +230,7 @@
     <div class="tier-stripe tier-stripe-foot" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   </footer>
 
-  <script src="/assets/js/main.js?v=4" defer></script>
+  <script src="/assets/js/main.js?v=5" defer></script>
+  <script src="/assets/js/hero3d.js?v=5" defer></script>
 </body>
 </html>

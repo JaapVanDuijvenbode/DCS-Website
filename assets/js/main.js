@@ -85,25 +85,30 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* ---------- Hero video: pause control, reduced motion, offscreen pause ---------- */
+  /* ---------- Hero motion: pause control (video and 3D scene), reduced motion, offscreen pause ---------- */
   var pauseBtn = $('[data-hero-pause]');
   var userPaused = false;
-  function setPaused(paused) {
-    if (!video) return;
-    if (paused) video.pause(); else { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
-    if (pauseBtn) {
+  function setPaused(paused, fromUser) {
+    if (video) {
+      if (paused) video.pause(); else { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    }
+    if (fromUser !== false && pauseBtn) {
       pauseBtn.setAttribute('aria-pressed', String(paused));
-      pauseBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+      pauseBtn.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
+      document.dispatchEvent(new CustomEvent('dcs:hero-pause', { detail: { paused: paused } }));
     }
   }
-  if (video) {
-    if (reduceMotion) { video.removeAttribute('autoplay'); userPaused = true; setPaused(true); }
-    if (pauseBtn) pauseBtn.addEventListener('click', function () { userPaused = !video.paused; setPaused(userPaused); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (!userPaused) { if (en.isIntersecting) setPaused(false); else video.pause(); } });
-      }, { threshold: 0.05 }).observe(hero);
-    }
+  if (reduceMotion) {
+    userPaused = true;
+    if (video) video.removeAttribute('autoplay');
+    setPaused(true);
+    if (pauseBtn) pauseBtn.hidden = true;
+  }
+  if (pauseBtn) pauseBtn.addEventListener('click', function () { userPaused = !userPaused; setPaused(userPaused); });
+  if (video && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (!userPaused) { if (en.isIntersecting) setPaused(false, false); else video.pause(); } });
+    }, { threshold: 0.05 }).observe(hero);
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -286,12 +291,13 @@
     }
     if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
     if (video && !userPaused) video.pause();
+    document.dispatchEvent(new CustomEvent('dcs:hero-pause', { detail: { paused: true } }));
   }
   function closeVideo() {
     if (!modal) return;
     slot.innerHTML = '';
     if (typeof modal.close === 'function' && modal.open) modal.close(); else modal.removeAttribute('open');
-    if (video && !userPaused) setPaused(false);
+    if (!userPaused) { if (video) setPaused(false, false); document.dispatchEvent(new CustomEvent('dcs:hero-pause', { detail: { paused: false } })); }
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   $$('[data-video-open]').forEach(function (b) { b.addEventListener('click', openVideo); });

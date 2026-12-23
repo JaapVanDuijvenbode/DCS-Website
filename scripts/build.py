@@ -21,7 +21,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://dutchcloudsolutions.com"
-ASSET_VERSION = "4"
+ASSET_VERSION = "5"
 
 NAV = [
     ("gtm", "/gtm-growth/", "GTM &amp; Growth"),
@@ -54,7 +54,7 @@ def nav_items(active, footer=False):
     return "\n".join(out)
 
 
-def page_hero(h):
+def page_hero(h, scene):
     actions = ""
     if h.get("actions", True):
         second = ""
@@ -66,9 +66,9 @@ def page_hero(h):
                    '\n          <a class="btn btn-cta btn-lg" href="/#contact">Talk to us</a>'
                    f'{second}\n        </div>')
     return f'''    <!-- ============ PAGE HERO ============ -->
-    <section class="hero hero-sub" aria-labelledby="page-title">
+    <section class="hero hero-sub" data-scene="{scene}" aria-labelledby="page-title">
       <div class="hero-media" aria-hidden="true">
-        <img class="hero-image" src="/assets/video/hero-poster.jpg" alt="" width="1280" height="720" decoding="async">
+        <canvas class="hero-scene" data-hero-scene="{scene}"></canvas>
         <div class="hero-scrim"></div>
         <div class="hero-grain"></div>
       </div>
@@ -76,6 +76,12 @@ def page_hero(h):
         <p class="eyebrow hero-eyebrow" data-hero-step="1">{h["eyebrow"]}</p>
         <h1 class="hero-title hero-title-sub" id="page-title"><span class="line" data-hero-step="2"><span>{h["title"]}</span></span></h1>
         <p class="hero-descriptor" data-hero-step="4">{h["lead"]}</p>{actions}
+      </div>
+      <div class="hero-footer container" data-hero-step="6">
+        <button class="hero-pause" type="button" aria-label="Pause background animation" aria-pressed="false" data-hero-pause>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
+        </button>
       </div>
     </section>
 
@@ -135,7 +141,7 @@ def build_page(path):
     parts = [head, "<body>\n", partial("logo-sprite.html"), '\n  <a class="skip-link" href="#main">Skip to content</a>\n\n',
              header, '\n  <main id="main">\n\n']
     if meta.get("hero"):
-        parts.append(page_hero(meta["hero"]))
+        parts.append(page_hero(meta["hero"], meta.get("scene", meta.get("nav", "home"))))
     parts.append(body.rstrip() + "\n\n")
     if meta.get("cta"):
         parts.append(cta_band(meta))
@@ -143,7 +149,7 @@ def build_page(path):
     parts.append(footer)
     if meta.get("modal"):
         parts.append("\n" + block("modal.html"))
-    parts.append(f'\n  <script src="/assets/js/main.js?v={ASSET_VERSION}" defer></script>\n</body>\n</html>\n')
+    parts.append(f'\n  <script src="/assets/js/main.js?v={ASSET_VERSION}" defer></script>\n  <script src="/assets/js/hero3d.js?v={ASSET_VERSION}" defer></script>\n</body>\n</html>\n')
 
     out = ROOT / meta["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
