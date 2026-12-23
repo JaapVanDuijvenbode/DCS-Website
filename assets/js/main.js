@@ -107,9 +107,9 @@
   }
 
   /* ---------- Reveal on scroll ---------- */
-  var revealTargets = $$('.reveal, .diagram, [data-lifecycle], [data-spectrum]');
+  var revealTargets = $$('.reveal, .diagram, [data-lifecycle], [data-spectrum], [data-plan]');
   // stagger siblings in grids
-  $$('.practice-grid, .fact-grid, .rules, .stat-grid').forEach(function (grid) {
+  $$('.practice-grid, .fact-grid, .rules, .stat-grid, .principle-grid, .score-grid, .model-grid').forEach(function (grid) {
     $$('.reveal', grid).forEach(function (el, i) { el.style.setProperty('--d', (i * 0.08) + 's'); });
     if (grid.classList.contains('reveal')) return;
   });
@@ -308,11 +308,11 @@
       var name = form.name.value.trim();
       var company = form.company.value.trim();
       var message = form.message.value.trim();
-      var client = (form.querySelector('input[name="client"]:checked') || {}).value || '';
+      var need = (form.querySelector('input[name="need"]:checked') || {}).value || '';
       if (!name || !company || !message) { err.hidden = false; return; }
       err.hidden = true;
       var subject = 'Introduction: ' + company;
-      var body = 'Hello,\n\nI am ' + name + ' from ' + company + ', ' + client + '.\n\n' + message + '\n';
+      var body = 'Hello,\n\nI am ' + name + ' from ' + company + '. I would like help with ' + need + '.\n\n' + message + '\n';
       window.location.href = 'mailto:info@dutchcloudsolutions.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   }

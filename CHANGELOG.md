@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23: Three practices
+
+- New positioning: Go-to-Market and Growth, Project Management, AI-Integrated Software Development. Tagline "Sharper go-to-market. Predictable delivery."
+- Added: GTM engine diagram, example 90-day plan with Day 30/60/90 gates, scorecard and engagement models; Microsoft Azure IP co-sell specialty with the co-sell status ladder; delivery flow and weekly briefing diagram; AI-integrated lifecycle loop, focus areas and technology stack.
+- Removed: vendor selection and assessment practice, enterprise lifecycle lane, enterprise offers, independence rules and the "Why now" facts.
+- Kept: use case example and About section.
+
 ## 2026-10-31: Initial release
 
 - Single-page site with header navigation, light and dark themes (system setting plus toggle).

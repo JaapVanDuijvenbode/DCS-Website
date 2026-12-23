@@ -2,8 +2,8 @@
 
 Single-page static website for Dutch Cloud Solutions BV. Plain HTML, CSS and JavaScript: no build step, no framework, no third-party requests until a visitor presses play on the video.
 
-> **Sharper go-to-market. Safer vendor choices.**
-> Cloud go-to-market for ISVs. Vendor assessment for the enterprise.
+> **Sharper go-to-market. Predictable delivery.**
+> Go-to-market and growth, project management and AI-integrated software development for software vendors.
 
 ## Structure
 
@@ -25,14 +25,13 @@ docs/BRAND.md              Website brand rules (not served by the web server)
 
 | Anchor | Section | What it carries |
 | --- | --- | --- |
-| `#top` | Hero | Video background, tagline, descriptor, Watch video CTA, proof line |
-| `#practices` | Two practices | ISV Go-to-Market and Customer Success; Enterprise Vendor Selection and Assessment (equal cards) |
-| `#approach` | Lifecycle | Assess, Design, Launch, Operate with an ISV lane and an enterprise lane (process image) |
-| `#spectrum` | Method | Placement flow diagram (process image) and the interactive Sovereignty Spectrum, Tiers 0 to 4 |
-| `#ai-activation` | AI activation | Index in place, serve any assistant via MCP (process image) |
-| `#offers` | Offers | Tabs for ISVs and enterprises, durations, partner note |
-| `#independence` | Selection integrity | The five independence rules for enterprise work |
-| `#why-now` | Why now | Four dated facts with linked sources |
+| `#top` | Hero | Video background, tagline, descriptor, Watch video CTA, proof line, three practice chips |
+| `#services` | Three practices | GTM & Growth, Project Management, Software Development (equal cards) |
+| `#gtm` | GTM & Growth | Principles, GTM engine diagram, example 90-day plan with Day 30/60/90 gates, scorecard, two engagement models |
+| `#microsoft` | Microsoft co-sell | Co-sell status ladder (In market, Co-sell ready, Azure IP co-sell eligible, field adoption), deliverables, sources |
+| `#project-management` | Project management | Delivery flow and weekly briefing diagram, capabilities, two offers |
+| `#software` | Software development | AI-integrated lifecycle loop, focus areas, technology stack chips, two offers |
+| `#usecase`, `#ai-activation`, `#conclusion` | Use case | Engineering firm example: placement flow, Sovereignty Spectrum, AI activation via MCP, outcome |
 | `#about` | About | Founder background |
 | `#contact` | Contact | Email and a form that opens the visitor's email app (nothing stored) |
 
@@ -58,9 +57,11 @@ ffmpeg -i source.mov -t 12 -an -vf "scale=1920:-2" -c:v libx264 -preset veryfast
 ffmpeg -ss 3 -i assets/video/hero-loop.mp4 -frames:v 1 -q:v 4 assets/video/hero-poster.jpg
 ```
 
-**Edit an offer.** Offers are `<article class="offer-card">` blocks inside `#panel-isv` and `#panel-enterprise`. Each has a phase eyebrow (`01 / Assess` and so on), a title, one sentence and a duration.
+**Edit an offer.** Offers are `<article class="offer-card">` blocks inside each practice section (`.model-grid`). Each has an eyebrow, a title, one or two sentences and a duration line.
 
-**Update a "Why now" fact.** Each fact card has a figure, a heading, one or two sentences and a source link. Re-check every fact before publishing and update the as-of date in the section eyebrow and the note under the cards.
+**Edit the 90-day plan.** The plan is the `.plan` block in `#gtm`: three `.plan-col` items, each with a list and a gate line.
+
+**Microsoft program facts.** The co-sell ladder in `#microsoft` follows Microsoft Partner Center documentation. Re-check the status names and requirements before publishing and update the "checked" date in the note under the ladder.
 
 **Add a section.** Copy an existing `<section class="section">` block, give it an `id`, and add a link to the header nav (`.primary-nav ul`) and the footer nav. Add `class="reveal"` to elements that should fade in on scroll.
 
@@ -86,4 +87,4 @@ The hosting provider pulls this repository into the web root. Nothing needs buil
 
 ## Content rules
 
-The copy follows the Dutch Cloud Solutions brand guide (summary in `docs/BRAND.md`): US English, no em dashes, the tagline and descriptor verbatim, the two practices shown as equals, regulatory facts with an as-of date and a linked source, and no "DCS" abbreviation in visible text.
+The copy follows the Dutch Cloud Solutions brand guide (summary in `docs/BRAND.md`): US English, no em dashes, the tagline verbatim, the three practices shown as equals, program and regulatory facts with an as-of date and a linked source, no client or partner names without permission, and no "DCS" abbreviation in visible text.

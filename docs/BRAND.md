@@ -1,19 +1,19 @@
 # Brand rules for the website
 
-Summary of the Dutch Cloud Solutions brand guide (as of 31 October 2026), limited to what matters when editing this site. The full guide, tokens, logo files and component previews live in the Dutch Cloud Solutions design system.
+Summary of the Dutch Cloud Solutions brand guide (positioning updated 23 December 2026), limited to what matters when editing this site. The full guide, tokens, logo files and component previews live in the Dutch Cloud Solutions design system.
 
 ## Core lines (use verbatim)
 
 | Line | Text | Where |
 | --- | --- | --- |
-| Tagline | Sharper go-to-market. Safer vendor choices. | Hero, Open Graph image, footer |
-| Descriptor | Cloud go-to-market for ISVs. Vendor assessment for the enterprise. | Directly under the tagline |
-| Proof line | From Microsoft Marketplace launch to sovereign-ready selection, across Western Europe and the Nordics. | Hero, intro text |
-| Method line | Sovereignty by workload, not by vendor. | Method section only, never as the page headline |
+| Tagline | Sharper go-to-market. Predictable delivery. | Hero, Open Graph image, footer |
+| Descriptor | Go-to-market and growth, project management and AI-integrated software development for software vendors. | Footer, meta descriptions |
+| Proof line | From Microsoft Marketplace listing and Azure IP co-sell to production code, across EMEA and the Americas. | Hero |
+| Method line | Sovereignty by workload, not by vendor. | Use case and method sections only, never as the page headline |
 
-- The tagline's first half speaks to ISVs, the second to enterprises. Keep that order.
-- Show the two practices side by side as equals (`FOR ISVS`, `FOR ENTERPRISES`). No arrows, funnels or "connecting vendors and buyers" language between them.
-- Practice names in full: "ISV Go-to-Market and Customer Success" and "Enterprise Vendor Selection and Assessment".
+- Three practices, shown as equals: "Go-to-Market and Growth", "Project and Delivery Management", "AI-Integrated Software Development". Specialty: Microsoft Azure IP co-sell partners.
+- Practice eyebrows: `01 / GTM & Growth`, `02 / Project management`, `03 / Software development`.
+- No client, partner or advisor names on the site without written permission.
 
 ## Name and logo
 
