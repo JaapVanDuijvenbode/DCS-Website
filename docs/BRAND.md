@@ -1,18 +1,19 @@
 # Brand rules for the website
 
-Summary of the Dutch Cloud Solutions brand guide (positioning updated 23 December 2026), limited to what matters when editing this site. The full guide, tokens, logo files and component previews live in the Dutch Cloud Solutions design system.
+Summary of the Dutch Cloud Solutions brand guide (positioning and structure updated 23 December 2026), limited to what matters when editing this site. The full guide, tokens, logo files and component previews live in the Dutch Cloud Solutions design system.
 
 ## Core lines (use verbatim)
 
 | Line | Text | Where |
 | --- | --- | --- |
-| Tagline | Sharper go-to-market. Predictable delivery. | Hero, Open Graph image, footer |
-| Descriptor | Go-to-market and growth, project management and AI-integrated software development for software vendors. | Footer, meta descriptions |
-| Proof line | From Microsoft Marketplace listing and Azure IP co-sell to production code, across EMEA and the Americas. | Hero |
+| Tagline | Executive Leadership in GTM, Project Management and Software Development for Independent Software Vendors | Footer, JSON-LD slogan, decks and documents |
+| Hero headline | Executive leadership for independent software vendors. | Home hero, Open Graph image |
+| Hero subline | In go-to-market, project management and software development. | Directly under the hero headline |
+| Proof line | From Microsoft Marketplace listing and Azure IP co-sell to production code, across EMEA and the Americas. | Home hero |
 | Method line | Sovereignty by workload, not by vendor. | Use case and method sections only, never as the page headline |
 
 - Three practices, shown as equals: "Go-to-Market and Growth", "Project and Delivery Management", "AI-Integrated Software Development". Specialty: Microsoft Azure IP co-sell partners.
-- Practice eyebrows: `01 / GTM & Growth`, `02 / Project management`, `03 / Software development`.
+- One method across all practices: Assess, Design, Launch, Operate. Plans, offers and case studies use these phase names.
 - No client, partner or advisor names on the site without written permission.
 
 ## Name and logo

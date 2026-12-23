@@ -125,14 +125,17 @@
   }
 
   /* ---------- Scrollspy ---------- */
-  var navLinks = $$('.primary-nav ul a');
-  var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
+  // Only on the home page: highlight in-page links (for example /#about) while their section is in view
+  var onHome = window.location.pathname === '/' || /\/index\.html$/.test(window.location.pathname);
+  var navLinks = onHome ? $$('.primary-nav ul a').filter(function (a) { return a.getAttribute('href').indexOf('#') > -1; }) : [];
+  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').split('#')[1]); }).filter(Boolean);
+  if (navLinks.length && hero) sections.push(hero); // hero in view clears the highlight
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) {
           navLinks.forEach(function (a) {
-            var on = a.getAttribute('href') === '#' + en.target.id;
+            var on = a.getAttribute('href').split('#')[1] === en.target.id;
             a.classList.toggle('is-active', on);
             if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
           });

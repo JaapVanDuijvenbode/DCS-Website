@@ -1,0 +1,72 @@
+    <!-- ============ 02 PROJECT MANAGEMENT ============ -->
+    <section class="section" id="project-management" aria-labelledby="pm-title">
+      <div class="container">
+                <!-- Process image: delivery flow and weekly briefing -->
+        <figure class="diagram reveal" aria-labelledby="pm-caption">
+          <div class="diagram-scroll">
+            <svg class="flow-svg" viewBox="0 0 1120 440" role="img" aria-labelledby="pm-svg-title pm-svg-desc">
+              <title id="pm-svg-title">Delivery flow and weekly briefing</title>
+              <desc id="pm-svg-desc">Work moves from intake through a Definition of Ready gate, build, a Definition of Done gate and release. Each week, data from the work tracker, calendar and team chat is turned into an AI-assisted briefing for a steering meeting.</desc>
+              <text x="20" y="26" class="d-eyebrow">01 / DELIVERY FLOW</text>
+              <g class="d-links">
+                <path id="pm-a" d="M190 95 L 230 95"/>
+                <path id="pm-b" d="M350 95 L 390 95"/>
+                <path id="pm-c" d="M590 95 L 630 95"/>
+                <path id="pm-d" d="M750 95 L 790 95"/>
+                <path id="pm-e" d="M240 285 C 285 285, 285 345, 330 345"/>
+                <path id="pm-f" d="M240 345 L 330 345"/>
+                <path id="pm-g" d="M240 405 C 285 405, 285 345, 330 345"/>
+                <path id="pm-h" class="d-link-primary" d="M590 345 L 680 345"/>
+              </g>
+              <g class="d-node"><rect x="20" y="50" width="170" height="90" rx="8"/><text x="38" y="86">Intake</text><text x="38" y="110" class="d-sub">Scope, owner, value</text></g>
+              <g class="d-node d-gate"><rect x="230" y="50" width="120" height="90" rx="8"/><text x="246" y="80" class="d-mono">GATE</text><text x="246" y="102" class="d-sub">Definition</text><text x="246" y="120" class="d-sub">of Ready</text></g>
+              <g class="d-node d-node-primary"><rect x="390" y="50" width="200" height="90" rx="8"/><text x="408" y="86">Build</text><text x="408" y="110" class="d-sub">Sprints or release trains</text></g>
+              <g class="d-node d-gate"><rect x="630" y="50" width="120" height="90" rx="8"/><text x="646" y="80" class="d-mono">GATE</text><text x="646" y="102" class="d-sub">Definition</text><text x="646" y="120" class="d-sub">of Done</text></g>
+              <g class="d-node d-node-secondary"><rect x="790" y="50" width="310" height="90" rx="8"/><text x="808" y="86">Release and review</text><text x="808" y="110" class="d-sub">Roadmap and GTM dates updated</text></g>
+              <text x="20" y="226" class="d-eyebrow">02 / WEEKLY BRIEFING</text>
+              <g class="d-node"><rect x="20" y="260" width="220" height="50" rx="8"/><text x="38" y="291">Work tracker</text></g>
+              <g class="d-node"><rect x="20" y="320" width="220" height="50" rx="8"/><text x="38" y="351">Calendar and mail</text></g>
+              <g class="d-node"><rect x="20" y="380" width="220" height="50" rx="8"/><text x="38" y="411">Team chat</text></g>
+              <g class="d-node d-node-primary"><rect x="330" y="290" width="260" height="110" rx="8"/><text x="350" y="324">AI-assisted briefing</text><text x="350" y="348" class="d-sub">Progress, risks, decisions due</text><text x="350" y="378" class="d-mono">BUILT AUTOMATICALLY</text></g>
+              <g class="d-node d-node-accent"><rect x="680" y="290" width="420" height="110" rx="8"/><text x="700" y="324">Steering meeting</text><text x="700" y="348" class="d-sub">Decisions made on facts, not status updates</text><text x="700" y="370" class="d-sub">Every risk has an owner and a date</text></g>
+              <g class="d-dots" aria-hidden="true">
+                <circle r="4" class="dot"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#pm-a"/></animateMotion></circle>
+                <circle r="4" class="dot"><animateMotion dur="1.2s" begin="0.3s" repeatCount="indefinite"><mpath href="#pm-b"/></animateMotion></circle>
+                <circle r="4" class="dot"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#pm-c"/></animateMotion></circle>
+                <circle r="4" class="dot dot-secondary"><animateMotion dur="1.2s" begin="0.9s" repeatCount="indefinite"><mpath href="#pm-d"/></animateMotion></circle>
+                <circle r="4" class="dot"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#pm-e"/></animateMotion></circle>
+                <circle r="4" class="dot"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#pm-f"/></animateMotion></circle>
+                <circle r="4" class="dot"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#pm-g"/></animateMotion></circle>
+                <circle r="4" class="dot dot-primary"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#pm-h"/></animateMotion></circle>
+              </g>
+            </svg>
+          </div>
+          <figcaption id="pm-caption" class="caption"><span class="swipe-hint">Swipe sideways to see the full diagram. </span>Delivery flow with quality gates, and the weekly briefing that feeds the steering meeting.</figcaption>
+        </figure>
+
+        <ul class="bold-list two-col reveal">
+          <li><strong>Delivery operating model:</strong> each product on the lifecycle that fits it, from release trains for core software to continuous delivery for cloud and Marketplace offers.</li>
+          <li><strong>Backlog and governance:</strong> Jira and Confluence or Azure DevOps structured per product, with epics, side work kept apart, Definitions of Ready and Done, and a RACI.</li>
+          <li><strong>Release cadence and roadmap:</strong> quarterly and annual release plans tied to launch dates and Marketplace updates.</li>
+          <li><strong>AI-assisted reporting:</strong> weekly briefings built automatically from your work tracker, calendar and team chat, so meetings start from facts.</li>
+          <li><strong>Risk and dependency control:</strong> a living risk and decision log, with escalations that carry an owner and a date.</li>
+          <li><strong>Distributed teams:</strong> coordination of internal, partner and offshore engineering, with acceptance against agreed criteria.</li>
+        </ul>
+
+        <div class="model-grid">
+          <article class="offer-card reveal">
+            <div class="offer-top"><span class="eyebrow">Design</span><span class="tag tag-strong">Start here</span></div>
+            <h3>Delivery Operating Model</h3>
+            <p>Lifecycle per product, intake and gates, cadence, RACI and a phased move of your tracker to the new structure.</p>
+            <p class="offer-meta">4 weeks</p>
+          </article>
+          <article class="offer-card reveal">
+            <div class="offer-top"><span class="eyebrow">Operate</span></div>
+            <h3>Fractional Program or Product Lead</h3>
+            <p>Senior delivery leadership, part-time, running the cadence, the briefings and the release plan with your teams.</p>
+            <p class="offer-meta">6 months minimum</p>
+          </article>
+        </div>
+      </div>
+    </section>
+

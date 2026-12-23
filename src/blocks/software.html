@@ -1,0 +1,68 @@
+    <!-- ============ 03 SOFTWARE DEVELOPMENT ============ -->
+    <section class="section section-alt" id="software" aria-labelledby="sw-title">
+      <div class="container">
+                <!-- Process image: AI-integrated SDLC loop -->
+        <figure class="diagram reveal" aria-labelledby="sdlc-caption">
+          <div class="diagram-scroll">
+            <svg class="flow-svg" viewBox="0 0 1120 540" role="img" aria-labelledby="sdlc-title sdlc-desc">
+              <title id="sdlc-title">AI-integrated software development lifecycle</title>
+              <desc id="sdlc-desc">A continuous loop of six stages: explore, design, build, verify, release and operate, with human review at every gate in the center.</desc>
+              <path id="sdlc-ring" class="d-ring" d="M300 270 A260 205 0 1 1 820 270 A260 205 0 1 1 300 270 Z"/>
+              <g class="d-dots" aria-hidden="true">
+                <circle r="5" class="dot dot-primary"><animateMotion dur="12s" repeatCount="indefinite"><mpath href="#sdlc-ring"/></animateMotion></circle>
+                <circle r="5" class="dot dot-secondary"><animateMotion dur="12s" begin="4s" repeatCount="indefinite"><mpath href="#sdlc-ring"/></animateMotion></circle>
+                <circle r="5" class="dot"><animateMotion dur="12s" begin="8s" repeatCount="indefinite"><mpath href="#sdlc-ring"/></animateMotion></circle>
+              </g>
+              <g class="d-node"><rect x="445" y="25" width="230" height="80" rx="8"/><text x="463" y="57" class="d-mono">01 / EXPLORE</text><text x="463" y="83" class="d-sub">Research and technical spikes</text></g>
+              <g class="d-node"><rect x="670" y="127" width="230" height="80" rx="8"/><text x="688" y="159" class="d-mono">02 / DESIGN</text><text x="688" y="185" class="d-sub">Architecture and API contracts</text></g>
+              <g class="d-node d-node-primary"><rect x="670" y="333" width="230" height="80" rx="8"/><text x="688" y="365" class="d-mono">03 / BUILD</text><text x="688" y="391" class="d-sub">AI-assisted coding, small PRs</text></g>
+              <g class="d-node"><rect x="445" y="435" width="230" height="80" rx="8"/><text x="463" y="467" class="d-mono">04 / VERIFY</text><text x="463" y="493" class="d-sub">Automated and AI-drafted tests</text></g>
+              <g class="d-node d-node-secondary"><rect x="220" y="333" width="230" height="80" rx="8"/><text x="238" y="365" class="d-mono">05 / RELEASE</text><text x="238" y="391" class="d-sub">CI/CD, containers, IaC</text></g>
+              <g class="d-node"><rect x="220" y="127" width="230" height="80" rx="8"/><text x="238" y="159" class="d-mono">06 / OPERATE</text><text x="238" y="185" class="d-sub">Telemetry, SLOs and cost</text></g>
+              <g class="d-node d-node-accent"><rect x="470" y="218" width="180" height="104" rx="12"/><text x="560" y="256" text-anchor="middle">Human review</text><text x="560" y="278" text-anchor="middle">at every gate</text><text x="560" y="302" text-anchor="middle" class="d-sub">Prototype, test, adjust</text></g>
+              
+            </svg>
+          </div>
+          <figcaption id="sdlc-caption" class="caption"><span class="swipe-hint">Swipe sideways to see the full diagram. </span>The AI-integrated lifecycle. Each loop ends in something tested against the intended behavior, and the next iteration starts from what that test showed.</figcaption>
+        </figure>
+
+        <div class="subsection reveal">
+          <h3>Where we go deep</h3>
+          <p class="muted">Hard problems at the meeting point of storage, cloud and AI, where most teams lack in-house experience.</p>
+        </div>
+        <ul class="bold-list two-col reveal">
+          <li><strong>Storage and data migration:</strong> engines that move file shares, disks and archives to object storage, with namespace mapping, resumable multipart uploads, idempotent writes and incremental change detection.</li>
+          <li><strong>AI integration and MCP:</strong> semantic models over objects and metadata, permission-aware indexes, and MCP servers that keep each user's authorization intact on every call.</li>
+          <li><strong>Search and indexing:</strong> cloud-agnostic index pipelines that stay fresh and keep version context, plus federated queries across warehouses and REST APIs without double counting.</li>
+          <li><strong>Versioning and retention:</strong> snapshot and version engines mapped to object versioning, object lock and WORM, with one restore path.</li>
+          <li><strong>Placement and cost:</strong> tiering for cache, hot and cold storage that weighs access patterns, egress and request costs, data location and retention rules.</li>
+          <li><strong>Identity and security:</strong> one authorization model across Azure RBAC, AWS IAM and on-premises ACLs, with KMS, key rotation and auditing.</li>
+          <li><strong>Observability:</strong> unified telemetry with Prometheus, controlled label cardinality, SLOs, alerting, trace correlation and cost per tenant.</li>
+          <li><strong>Distributed systems:</strong> locking, coherency, atomic operations and conflict handling on flat object namespaces.</li>
+        </ul>
+
+        <div class="stack reveal" aria-label="Languages, platforms and tools">
+          <div class="stack-group"><p class="eyebrow">Languages</p><ul class="chips"><li>C++</li><li>C# / .NET</li><li>Go</li><li>Python</li><li>TypeScript</li><li>SQL</li></ul></div>
+          <div class="stack-group"><p class="eyebrow">Data and storage</p><ul class="chips"><li>PostgreSQL</li><li>pgvector</li><li>Azure Blob Storage</li><li>Azure Tables</li><li>Amazon S3</li><li>Google Cloud Storage</li><li>MinIO</li></ul></div>
+          <div class="stack-group"><p class="eyebrow">Platforms</p><ul class="chips"><li>Microsoft Azure</li><li>AWS</li><li>Google Cloud</li><li>Kubernetes</li><li>Docker</li><li>Azure Container Instances</li><li>Windows Server, Win32 and VSS</li></ul></div>
+          <div class="stack-group"><p class="eyebrow">Integration and identity</p><ul class="chips"><li>REST</li><li>gRPC</li><li>OpenAPI</li><li>MCP</li><li>Microsoft Graph</li><li>OAuth 2.0</li><li>OpenID Connect</li></ul></div>
+          <div class="stack-group"><p class="eyebrow">Engineering tools</p><ul class="chips"><li>Visual Studio</li><li>Azure DevOps</li><li>Prometheus</li><li>AI coding and review assistants</li></ul></div>
+        </div>
+
+        <div class="model-grid">
+          <article class="offer-card reveal">
+            <div class="offer-top"><span class="eyebrow">Explore and verify</span><span class="tag tag-strong">Start here</span></div>
+            <h3>Prototype to Proof</h3>
+            <p>A working prototype built against success criteria agreed up front, then a clear go or no-go on the production build.</p>
+            <p class="offer-meta">Fixed scope, agreed before work starts</p>
+          </article>
+          <article class="offer-card reveal">
+            <div class="offer-top"><span class="eyebrow">Build and operate</span></div>
+            <h3>Embedded Engineering</h3>
+            <p>Senior engineers led by Jaap, working in your repository, backlog and pipeline, on the lifecycle above.</p>
+            <p class="offer-meta">Monthly capacity, reviewed each quarter</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
